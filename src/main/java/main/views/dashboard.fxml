@@ -1,0 +1,494 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="main.controllers.DashboardController"
+            prefHeight="720.0"
+            prefWidth="1200.0"
+            stylesheets="@style.css"
+            style="-fx-background-color: #eef2f7;">
+
+    <!-- ================= SIDEBAR ================= -->
+    <left>
+        <VBox style="-fx-background-color: linear-gradient(to bottom, #16213e, #1f4068);
+                      -fx-padding: 30 20 30 20;
+                      -fx-spacing: 18;
+                      -fx-pref-width: 240;">
+
+            <!-- Logo & Brand -->
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <ImageView fitHeight="40" fitWidth="40" pickOnBounds="true" preserveRatio="true">
+                    <Image url="@logo.png"/>
+                </ImageView>
+
+                <Text text="ParkEase"
+                      fill="WHITE"
+                      style="-fx-font-size: 24;
+                             -fx-font-weight: bold;"/>
+            </HBox>
+
+            <Text text="Smart Parking System"
+                  style="-fx-fill: #b0bec5;
+                         -fx-font-size: 11;
+                         -fx-padding: -10 0 0 0;"/>
+
+            <Separator style="-fx-background-color: rgba(255,255,255,0.2);"/>
+
+            <!-- Navigation -->
+            <VBox spacing="12">
+
+                <Button fx:id="btnDashboard" text="🏠 Dashboard"
+                        onAction="#showDashboard"
+                        styleClass="nav-button"
+                        style="-fx-background-color: rgba(255,255,255,0.12);
+                               -fx-text-fill: white;
+                               -fx-font-size: 14;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 12;
+                               -fx-padding: 12 18;
+                               -fx-cursor: hand;
+                               -fx-alignment: CENTER_LEFT;"/>
+
+                <Button fx:id="btnParking" text="🅿 Park Vehicle"
+                        onAction="#showParking"
+                        styleClass="nav-button"
+                        style="-fx-background-color: transparent;
+                               -fx-text-fill: white;
+                               -fx-font-size: 14;
+                               -fx-background-radius: 12;
+                               -fx-padding: 12 18;
+                               -fx-cursor: hand;
+                               -fx-alignment: CENTER_LEFT;"/>
+
+                <Button fx:id="btnReservations" text="📅 Reservations"
+                        onAction="#showReservations"
+                        styleClass="nav-button"
+                        style="-fx-background-color: transparent;
+                               -fx-text-fill: white;
+                               -fx-font-size: 14;
+                               -fx-background-radius: 12;
+                               -fx-padding: 12 18;
+                               -fx-cursor: hand;
+                               -fx-alignment: CENTER_LEFT;"/>
+
+                <Button fx:id="btnStatistics" text="📊 Statistics"
+                        onAction="#showStatistics"
+                        styleClass="nav-button"
+                        style="-fx-background-color: transparent;
+                               -fx-text-fill: white;
+                               -fx-font-size: 14;
+                               -fx-background-radius: 12;
+                               -fx-padding: 12 18;
+                               -fx-cursor: hand;
+                               -fx-alignment: CENTER_LEFT;"/>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Bottom User Card -->
+            <VBox spacing="10"
+                  style="-fx-background-color: rgba(255,255,255,0.08);
+                         -fx-background-radius: 15;
+                         -fx-padding: 15;">
+
+                <Text text="Administrator"
+                      style="-fx-fill: white;
+                             -fx-font-size: 14;
+                             -fx-font-weight: bold;"/>
+
+                <Text text="System online"
+                      style="-fx-fill: #a5d6a7;
+                             -fx-font-size: 11;"/>
+
+                <Button text="🚪 Exit System"
+                        onAction="#exitSystem"
+                        style="-fx-background-color: #ef5350;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 10;
+                               -fx-cursor: hand;
+                               -fx-padding: 10;"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <center>
+
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    style="-fx-background-color: transparent;
+                           -fx-background: transparent;
+                           -fx-border-color: transparent;">
+
+            <StackPane fx:id="contentArea"
+                       style="-fx-padding: 30;">
+
+                <VBox fx:id="dashboardView"
+                       spacing="28"
+                       maxWidth="1000">
+
+                    <!-- ================= HEADER ================= -->
+                    <HBox alignment="CENTER_LEFT">
+
+                        <VBox spacing="6">
+                            <Text text="Dashboard Overview"
+                                  style="-fx-font-size: 32;
+                                         -fx-font-weight: bold;
+                                         -fx-fill: #1e293b;"/>
+
+                            <Text text="Monitor and manage your parking facility in real time"
+                                  style="-fx-fill: #64748b;
+                                         -fx-font-size: 14;"/>
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <VBox alignment="CENTER_RIGHT" spacing="3">
+                            <Text text="🟢 System Active"
+                                  style="-fx-fill: #22c55e;
+                                         -fx-font-size: 13;
+                                         -fx-font-weight: bold;"/>
+
+                            <Text text="Updated just now"
+                                  style="-fx-fill: #94a3b8;
+                                         -fx-font-size: 11;"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- ================= STATS ================= -->
+                    <HBox spacing="25">
+
+                        <!-- Total -->
+                        <VBox prefWidth="240"
+                              spacing="8"
+                              alignment="CENTER_LEFT"
+                              style="-fx-background-color: white;
+                                     -fx-padding: 20;
+                                     -fx-background-radius: 12;
+                                     -fx-border-color: #e2e8f0;
+                                     -fx-border-width: 0 0 0 4;
+                                     -fx-border-radius: 0 12 12 0;
+                                     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);">
+
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Text text="🅿" style="-fx-font-size: 18; -fx-fill: #475569;"/>
+                                <Label text="Total Capacity" style="-fx-text-fill: #64748b; -fx-font-size: 13; -fx-font-weight: bold;"/>
+                            </HBox>
+
+                            <Label fx:id="totalSpotsLabel"
+                                   text="20"
+                                   style="-fx-text-fill: #1e293b;
+                                          -fx-font-size: 32;
+                                          -fx-font-weight: bold;"/>
+                        </VBox>
+
+                        <!-- Occupied -->
+                        <VBox prefWidth="240"
+                              spacing="8"
+                              alignment="CENTER_LEFT"
+                              style="-fx-background-color: white;
+                                     -fx-padding: 20;
+                                     -fx-background-radius: 12;
+                                     -fx-border-color: #94a3b8;
+                                     -fx-border-width: 0 0 0 4;
+                                     -fx-border-radius: 0 12 12 0;
+                                     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);">
+
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Text text="🚗" style="-fx-font-size: 18; -fx-fill: #475569;"/>
+                                <Label text="Occupied Spots" style="-fx-text-fill: #64748b; -fx-font-size: 13; -fx-font-weight: bold;"/>
+                            </HBox>
+
+                            <Label fx:id="occupiedSpotsLabel"
+                                   text="0"
+                                   style="-fx-text-fill: #1e293b;
+                                          -fx-font-size: 32;
+                                          -fx-font-weight: bold;"/>
+                        </VBox>
+
+                        <!-- Free -->
+                        <VBox prefWidth="240"
+                              spacing="8"
+                              alignment="CENTER_LEFT"
+                              style="-fx-background-color: white;
+                                     -fx-padding: 20;
+                                     -fx-background-radius: 12;
+                                     -fx-border-color: #10b981;
+                                     -fx-border-width: 0 0 0 4;
+                                     -fx-border-radius: 0 12 12 0;
+                                     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);">
+
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Text text="✅" style="-fx-font-size: 18; -fx-fill: #475569;"/>
+                                <Label text="Free Spots" style="-fx-text-fill: #64748b; -fx-font-size: 13; -fx-font-weight: bold;"/>
+                            </HBox>
+
+                            <Label fx:id="freeSpotsLabel"
+                                   text="20"
+                                   style="-fx-text-fill: #1e293b;
+                                          -fx-font-size: 32;
+                                          -fx-font-weight: bold;"/>
+                        </VBox>
+
+                    </HBox>
+
+                    <!-- ================= PRICING ================= -->
+                    <VBox spacing="20"
+                          style="-fx-background-color: #f8fafc;
+                                 -fx-padding: 25;
+                                 -fx-background-radius: 16;
+                                 -fx-border-color: #e2e8f0;
+                                 -fx-border-radius: 16;">
+
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Text text="💰" style="-fx-font-size: 18;"/>
+                            <Text text="Pricing Tariffs"
+                                  style="-fx-font-size: 18;
+                                         -fx-font-weight: bold;
+                                         -fx-fill: #1e293b;"/>
+                        </HBox>
+
+                        <HBox spacing="25">
+
+                            <VBox alignment="CENTER"
+                                  spacing="5"
+                                  prefWidth="210"
+                                  style="-fx-background-color: white;
+                                         -fx-padding: 15;
+                                         -fx-background-radius: 12;
+                                         -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.03), 8, 0, 0, 2);">
+
+                                <Text text="Motorcycle"
+                                      style="-fx-font-size: 14;
+                                             -fx-font-weight: bold;
+                                             -fx-fill: #475569;"/>
+
+                                <Text text="2.50 TND / hr"
+                                      style="-fx-fill: #10b981; -fx-font-weight: bold; -fx-font-size: 15;"/>
+                            </VBox>
+
+                            <VBox alignment="CENTER"
+                                  spacing="5"
+                                  prefWidth="210"
+                                  style="-fx-background-color: white;
+                                         -fx-padding: 15;
+                                         -fx-background-radius: 12;
+                                         -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.03), 8, 0, 0, 2);">
+
+                                <Text text="Car"
+                                      style="-fx-font-size: 14;
+                                             -fx-font-weight: bold;
+                                             -fx-fill: #475569;"/>
+
+                                <Text text="5.00 TND / hr"
+                                      style="-fx-fill: #10b981; -fx-font-weight: bold; -fx-font-size: 15;"/>
+                            </VBox>
+
+                            <VBox alignment="CENTER"
+                                  spacing="5"
+                                  prefWidth="210"
+                                  style="-fx-background-color: white;
+                                         -fx-padding: 15;
+                                         -fx-background-radius: 12;
+                                         -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.03), 8, 0, 0, 2);">
+
+                                <Text text="Truck"
+                                      style="-fx-font-size: 14;
+                                             -fx-font-weight: bold;
+                                             -fx-fill: #475569;"/>
+
+                                <Text text="10.00 TND / hr"
+                                      style="-fx-fill: #10b981; -fx-font-weight: bold; -fx-font-size: 15;"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <!-- ================= PARKING LOT ================= -->
+                    <VBox spacing="24"
+                          alignment="CENTER"
+                          style="-fx-background-color: #111827;
+                                 -fx-padding: 30;
+                                 -fx-background-radius: 24;
+                                 -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.25), 20, 0, 0, 8);">
+
+                        <!-- Title -->
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Text text="🚦"
+                                  style="-fx-font-size: 24;"/>
+
+                            <Text text="Parking Lot Status"
+                                  style="-fx-font-size: 24;
+                                         -fx-font-weight: bold;
+                                         -fx-fill: white;"/>
+                        </HBox>
+
+                        <!-- Legend -->
+                        <HBox spacing="35" alignment="CENTER">
+
+                            <HBox spacing="10" alignment="CENTER">
+                                <Rectangle width="24" height="14"
+                                           arcWidth="5" arcHeight="5"
+                                           fill="#84cc16"/>
+                                <Label text="Available"
+                                       style="-fx-text-fill: white;"/>
+                            </HBox>
+
+                            <HBox spacing="10" alignment="CENTER">
+                                <Rectangle width="24" height="14"
+                                           arcWidth="5" arcHeight="5"
+                                           fill="#f43f5e"/>
+                                <Label text="Occupied"
+                                       style="-fx-text-fill: white;"/>
+                            </HBox>
+
+                            <HBox spacing="10" alignment="CENTER">
+                                <Rectangle width="24" height="14"
+                                           arcWidth="5" arcHeight="5"
+                                           fill="#f59e0b"/>
+                                <Label text="Reserved"
+                                       style="-fx-text-fill: white;"/>
+                            </HBox>
+                        </HBox>
+
+                        <!-- Parking Grid -->
+                        <GridPane fx:id="parkingGrid"
+                                  alignment="CENTER"
+                                  hgap="18"
+                                  vgap="18">
+
+                            <!-- Row 1 -->
+                            <VBox alignment="CENTER" prefWidth="110" prefHeight="82" spacing="6" style="-fx-background-color: #84cc16; -fx-background-radius: 16;" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                <Text text="🅿" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+                                <Label text="P-1" style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+                            </VBox>
+                            <VBox alignment="CENTER" prefWidth="110" prefHeight="82" spacing="6" style="-fx-background-color: #84cc16; -fx-background-radius: 16;" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <Text text="🅿" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+                                <Label text="P-2" style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+                            </VBox>
+                            <VBox alignment="CENTER" prefWidth="110" prefHeight="82" spacing="6" style="-fx-background-color: #84cc16; -fx-background-radius: 16;" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                <Text text="🅿" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+                                <Label text="P-3" style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+                            </VBox>
+                            <VBox alignment="CENTER" prefWidth="110" prefHeight="82" spacing="6" style="-fx-background-color: #84cc16; -fx-background-radius: 16;" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                                <Text text="🅿" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+                                <Label text="P-4" style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+                            </VBox>
+                            <VBox alignment="CENTER" prefWidth="110" prefHeight="82" spacing="6" style="-fx-background-color: #84cc16; -fx-background-radius: 16;" GridPane.columnIndex="4" GridPane.rowIndex="0">
+                                <Text text="🅿" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+                                <Label text="P-5" style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+                            </VBox>
+
+                            <!-- Row 2 -->
+                            <VBox alignment="CENTER" prefWidth="110" prefHeight="82" spacing="6" style="-fx-background-color: #f43f5e; -fx-background-radius: 16;" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                <Text text="🅿" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+                                <Label text="P-6" style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+                            </VBox>
+                            <VBox alignment="CENTER" prefWidth="110" prefHeight="82" spacing="6" style="-fx-background-color: #f59e0b; -fx-background-radius: 16;" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                <Text text="🅿" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+                                <Label text="P-7" style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+                            </VBox>
+                            <VBox alignment="CENTER" prefWidth="110" prefHeight="82" spacing="6" style="-fx-background-color: #84cc16; -fx-background-radius: 16;" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                                <Text text="P" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+                                <Label text="P-8" style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+                            </VBox>
+                            <VBox alignment="CENTER" prefWidth="110" prefHeight="82" spacing="6" style="-fx-background-color: #84cc16; -fx-background-radius: 16;" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                                <Text text="🅿" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+                                <Label text="P-9" style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+                            </VBox>
+                            <VBox alignment="CENTER" prefWidth="110" prefHeight="82" spacing="6" style="-fx-background-color: #f43f5e; -fx-background-radius: 16;" GridPane.columnIndex="4" GridPane.rowIndex="1">
+                                <Text text="🅿" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+                                <Label text="P-10" style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+                            </VBox>
+
+                            <!-- Row 3 -->
+                            <VBox alignment="CENTER" prefWidth="110" prefHeight="82" spacing="6" style="-fx-background-color: #84cc16; -fx-background-radius: 16;" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                <Text text="🅿" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+                                <Label text="P-11" style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+                            </VBox>
+                            <VBox alignment="CENTER" prefWidth="110" prefHeight="82" spacing="6" style="-fx-background-color: #84cc16; -fx-background-radius: 16;" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                <Text text="🅿" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+                                <Label text="P-12" style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+                            </VBox>
+                            <VBox alignment="CENTER" prefWidth="110" prefHeight="82" spacing="6" style="-fx-background-color: #f43f5e; -fx-background-radius: 16;" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                                <Text text="🅿" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+                                <Label text="P-13" style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+                            </VBox>
+                            <VBox alignment="CENTER" prefWidth="110" prefHeight="82" spacing="6" style="-fx-background-color: #84cc16; -fx-background-radius: 16;" GridPane.columnIndex="3" GridPane.rowIndex="2">
+                                <Text text="🅿" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+                                <Label text="P-14" style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+                            </VBox>
+                            <VBox alignment="CENTER" prefWidth="110" prefHeight="82" spacing="6" style="-fx-background-color: #84cc16; -fx-background-radius: 16;" GridPane.columnIndex="4" GridPane.rowIndex="2">
+                                <Text text="🅿" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+                                <Label text="P-15" style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+                            </VBox>
+
+                            <!-- Row 4 -->
+                            <VBox alignment="CENTER" prefWidth="110" prefHeight="82" spacing="6" style="-fx-background-color: #84cc16; -fx-background-radius: 16;" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                                <Text text="🅿" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+                                <Label text="P-16" style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+                            </VBox>
+                            <VBox alignment="CENTER" prefWidth="110" prefHeight="82" spacing="6" style="-fx-background-color: #f59e0b; -fx-background-radius: 16;" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                <Text text="🅿" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+                                <Label text="P-17" style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+                            </VBox>
+                            <VBox alignment="CENTER" prefWidth="110" prefHeight="82" spacing="6" style="-fx-background-color: #84cc16; -fx-background-radius: 16;" GridPane.columnIndex="2" GridPane.rowIndex="3">
+                                <Text text="🅿" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+                                <Label text="P-18" style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+                            </VBox>
+                            <VBox alignment="CENTER" prefWidth="110" prefHeight="82" spacing="6" style="-fx-background-color: #84cc16; -fx-background-radius: 16;" GridPane.columnIndex="3" GridPane.rowIndex="3">
+                                <Text text="🅿" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+                                <Label text="P-19" style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+                            </VBox>
+                            <VBox alignment="CENTER" prefWidth="110" prefHeight="82" spacing="6" style="-fx-background-color: #f43f5e; -fx-background-radius: 16;" GridPane.columnIndex="4" GridPane.rowIndex="3">
+                                <Text text="🅿" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+                                <Label text="P-20" style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+                            </VBox>
+
+                        </GridPane>
+
+                        <!-- Summary -->
+                        <HBox spacing="30"
+                              alignment="CENTER"
+                              style="-fx-padding: 10 0 0 0;">
+
+                            <HBox spacing="8" alignment="CENTER">
+                                <Rectangle width="12" height="12" fill="#84cc16"/>
+                                <Label fx:id="freeCountLabel"
+                                       text="Free: 10"
+                                       style="-fx-text-fill: white;
+                                              -fx-font-size: 13;"/>
+                            </HBox>
+
+                            <HBox spacing="8" alignment="CENTER">
+                                <Rectangle width="12" height="12" fill="#f43f5e"/>
+                                <Label fx:id="occupiedCountLabel"
+                                       text="Occupied: 7"
+                                       style="-fx-text-fill: white;
+                                              -fx-font-size: 13;"/>
+                            </HBox>
+
+                            <HBox spacing="8" alignment="CENTER">
+                                <Rectangle width="12" height="12" fill="#f59e0b"/>
+                                <Label fx:id="reservedCountLabel"
+                                       text="Reserved: 3"
+                                       style="-fx-text-fill: white;
+                                              -fx-font-size: 13;"/>
+                            </HBox>
+                        </HBox>
+
+                    </VBox>
+
+                </VBox>
+            </StackPane>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

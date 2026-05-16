@@ -1,0 +1,34 @@
+# ParkEase – Smart Parking Management System
+
+## Project Overview
+ParkEase is a comprehensive, high-fidelity Java application designed to manage modern parking facilities. It features a real-time monitoring system, automated billing, reservation management, and detailed analytics, all wrapped in a premium, dark-themed user interface.
+
+## Core Features
+- **Live Dashboard**: A real-time grid view of all 20 parking spots with dynamic iconography (🚗, 🛵, 🚛) and color-coded status (Available, Occupied, Reserved).
+- **Vehicle Management**: Integrated system for parking and releasing vehicles (Cars, Motorcycles, Trucks) with automatic duration tracking.
+- **Automated Billing**: Polymorphic pricing system (2.5 - 10.0 TND/hr) with precision calculation and live revenue tracking.
+- **Reservation System**: Ability to pre-book spots for specific license plates to ensure availability.
+- **Statistics & Reports**: Real-time business intelligence showing occupancy rates and financial performance.
+- **Persistence Layer**: Automatic data synchronization to local CSV storage, ensuring no data is lost between sessions.
+
+## Architecture & Design Patterns
+- **MVC (Model-View-Controller)**: Strict separation of concerns between business logic (Java), presentation (FXML), and UI logic (Controllers).
+- **Singleton Pattern**: The `ParkingManager` uses a singleton pattern to ensure data consistency across the entire application.
+- **Polymorphism**: Vehicle-specific billing logic is handled via class inheritance, allowing the system to easily scale to new vehicle types.
+- **Service Pattern**: Financial and operational logic is decoupled into dedicated services (`PaymentService`, `ParkingManager`).
+- **Launcher Pattern**: Implemented a specialized launcher to ensure cross-environment compatibility for JavaFX without complex module configurations.
+
+## Technical Stack
+- **Language**: Java 21
+- **GUI Framework**: JavaFX 21 (FXML)
+- **Styling**: Vanilla CSS with modern dark-mode aesthetics and smooth transitions.
+- **Build System**: Maven
+- **Persistence**: CSV-based file storage (`data/parking_data.csv`).
+
+## Directory Structure
+- `src/main/java/main/App.java`: Main Application entry point.
+- `src/main/java/main/controllers/`: Application controllers managing UI logic.
+- `src/main/java/main/models/`: Domain entities representing Vehicles, Spots, and Reservations.
+- `src/main/java/main/services/`: Core business services (Parking management, Payment processing).
+- `src/main/java/main/views/`: FXML definitions and visual assets.
+- `src/main/java/main/utils/`: Persistence and file handling utilities.

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+          fx:controller="main.controllers.StatisticsController"
+          style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;">
+    
+    <VBox spacing="25" style="-fx-padding: 25;">
+        
+        <!-- Header -->
+        <VBox spacing="5">
+            <Text text="Parking Statistics"
+                  style="-fx-font-size: 28; -fx-font-weight: bold; -fx-fill: #1a237e;"/>
+            <Text text="System-wide revenue and vehicle reports"
+                  style="-fx-fill: #666; -fx-font-size: 14;"/>
+        </VBox>
+
+        <VBox styleClass="card" spacing="25"
+              style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 10, 0, 0, 3);">
+            
+            <HBox spacing="40">
+                <VBox spacing="10">
+                    <Label text="Total Revenue" style="-fx-text-fill: #757575; -fx-font-size: 14;"/>
+                    <Label fx:id="revenueLabel" text="0.00 TND" 
+                           style="-fx-text-fill: #2e7d32; -fx-font-size: 32; -fx-font-weight: bold;"/>
+                </VBox>
+                
+                <Separator orientation="VERTICAL" prefHeight="60"/>
+                
+                <VBox spacing="10">
+                    <Label text="Total Vehicles Parked" style="-fx-text-fill: #757575; -fx-font-size: 14;"/>
+                    <Label fx:id="totalParkedLabel" text="0" 
+                           style="-fx-text-fill: #1a237e; -fx-font-size: 32; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <HBox style="-fx-padding: 10 0;">
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Export CSV Report" onAction="#handleExport"
+                            style="-fx-background-color: #43e97b; -fx-text-fill: #1a237e; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 12 25; -fx-cursor: hand;"/>
+                </HBox>
+            </HBox>
+            
+            <Separator/>
+            
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Text text="📑" style="-fx-font-size: 22;"/>
+                <Text text="Parked Vehicle Report" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-fill: #1a237e;"/>
+            </HBox>
+
+            <TableView fx:id="vehiclesTable" prefHeight="400" style="-fx-background-radius: 10;">
+                <columns>
+                    <TableColumn fx:id="colPlate" text="Plate Number" prefWidth="150"/>
+                    <TableColumn fx:id="colOwner" text="Owner Name" prefWidth="200"/>
+                    <TableColumn fx:id="colType" text="Vehicle Type" prefWidth="120"/>
+                    <TableColumn fx:id="colEntry" text="Entry Timestamp" prefWidth="200"/>
+                </columns>
+            </TableView>
+        </VBox>
+        
+    </VBox>
+</ScrollPane>

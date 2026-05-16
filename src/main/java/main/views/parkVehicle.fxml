@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+          fx:controller="main.controllers.ParkingController"
+          style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;">
+    
+    <VBox spacing="25" style="-fx-padding: 25;">
+        
+        <!-- Header -->
+        <VBox spacing="5">
+            <Text text="Vehicle Management"
+                  style="-fx-font-size: 28; -fx-font-weight: bold; -fx-fill: #1a237e;"/>
+            <Text text="Park or release vehicles from the system"
+                  style="-fx-fill: #666; -fx-font-size: 14;"/>
+        </VBox>
+
+        <HBox spacing="25">
+            <!-- Park Card -->
+            <VBox styleClass="card" spacing="20" prefWidth="450"
+                  style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 10, 0, 0, 3);">
+                
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Text text="📥" style="-fx-font-size: 22;"/>
+                    <Text text="Park New Vehicle" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-fill: #1a237e;"/>
+                </HBox>
+
+                <GridPane hgap="15" vgap="15">
+                    <columnConstraints>
+                        <ColumnConstraints prefWidth="120"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    
+                    <Label text="Plate Number" style="-fx-font-weight: bold; -fx-text-fill: #555;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="plateInput" promptText="e.g. TN-1234" 
+                               style="-fx-background-radius: 8; -fx-padding: 8;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    
+                    <Label text="Owner Name" style="-fx-font-weight: bold; -fx-text-fill: #555;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="ownerInput" promptText="Full Name" 
+                               style="-fx-background-radius: 8; -fx-padding: 8;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    
+                    <Label text="Vehicle Type" style="-fx-font-weight: bold; -fx-text-fill: #555;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="typeCombo" prefWidth="200" 
+                              style="-fx-background-radius: 8;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                </GridPane>
+                
+                <Button text="Confirm Parking" onAction="#handlePark" 
+                        style="-fx-background-color: #1a237e; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 12 25; -fx-cursor: hand;"/>
+            </VBox>
+            
+            <!-- Release Card -->
+            <VBox styleClass="card" spacing="20" prefWidth="450"
+                  style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 10, 0, 0, 3);">
+                
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Text text="📤" style="-fx-font-size: 22;"/>
+                    <Text text="Release Vehicle" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-fill: #1a237e;"/>
+                </HBox>
+
+                <VBox spacing="10">
+                    <Label text="Search by Plate Number" style="-fx-font-weight: bold; -fx-text-fill: #555;"/>
+                    <TextField fx:id="searchPlateInput" promptText="Enter Plate Number" 
+                               style="-fx-background-radius: 8; -fx-padding: 10;"/>
+                </VBox>
+                
+                <Region VBox.vgrow="ALWAYS"/>
+                
+                <Button text="Remove Vehicle" onAction="#handleRemove" 
+                        style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 12 25; -fx-cursor: hand;"/>
+            </VBox>
+        </HBox>
+        
+    </VBox>
+</ScrollPane>
